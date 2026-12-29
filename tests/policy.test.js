@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const Policy = require("./policy.js");
+const Policy = require("../src/policy.js");
 
 test("parses YouTube watch URL and locks strictly to that video", () => {
   const policy = Policy.parsePolicy("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=30s");

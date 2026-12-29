@@ -12,11 +12,11 @@ function Invoke-Checked {
     }
 }
 
-Invoke-Checked node @("--check", "policy.js")
-Invoke-Checked node @("--check", "background.js")
-Invoke-Checked node @("--check", "content.js")
-Invoke-Checked node @("--check", "popup.js")
-Invoke-Checked node @("--test", "policy.test.js")
+Invoke-Checked node @("--check", "src/policy.js")
+Invoke-Checked node @("--check", "src/background.js")
+Invoke-Checked node @("--check", "src/content.js")
+Invoke-Checked node @("--check", "src/popup.js")
+Invoke-Checked node @("--test", "tests/policy.test.js")
 
 New-Item -ItemType Directory -Path "dist" -Force | Out-Null
 $xpiPath = Join-Path $PSScriptRoot "dist\pagelock.xpi"
@@ -24,6 +24,9 @@ if (Test-Path $xpiPath) { Remove-Item -LiteralPath $xpiPath -Force }
 
 $packScript = @"
 import zipfile
+from pathlib import Path
+
+src_root = Path('src')
 files = [
     'manifest.json', 'policy.js', 'background.js', 'content.js',
     'popup.html', 'popup.css', 'popup.js',
@@ -31,7 +34,7 @@ files = [
 ]
 with zipfile.ZipFile('dist/pagelock.xpi', 'w', zipfile.ZIP_DEFLATED) as zf:
     for fn in files:
-        zf.write(fn, fn)
+        zf.write(src_root / fn, fn)
 print('Hazir: dist/pagelock.xpi')
 "@
 
