@@ -1,0 +1,15 @@
+# Build / packaging outputs
+dist/
+*.xpi
+*.zip
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Agent & internal context
+GEMINI.md
+MEMORY.md
+.gemini/
+graphify-out/

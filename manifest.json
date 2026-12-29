@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "PageLock",
+  "version": "1.0.3",
+  "description": "Zen Browser / Firefox için tek sayfa veya tek YouTube videosu kilidi. PIN girilmeden sekme değiştirilemez, yeni sekme açılamaz veya başka videoya geçilemez.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "pagelock-zen@arifkemal.dev",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "tabs",
+    "storage",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "policy.js",
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "policy.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "PageLock",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  }
+}

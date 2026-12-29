@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PageLock</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="topbar">
+        <div class="brand">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="2.5"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+          <span>PageLock</span>
+        </div>
+        <div id="status-indicator" class="status hidden">
+          <span class="status-dot"></span>
+          <span>Kilitli</span>
+        </div>
+      </header>
+
+      <!-- UNLOCKED VIEW -->
+      <form id="lock-view" class="body" novalidate>
+        <div class="tab-preview">
+          <div class="favicon-wrap" id="favicon-wrap" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+            </svg>
+          </div>
+          <div class="tab-meta">
+            <div id="target-title" class="tab-title">Yükleniyor...</div>
+            <div id="target-sub" class="tab-sub"></div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="pin-input">PIN</label>
+            <span class="hint">4–8 rakam</span>
+          </div>
+          <div class="input-wrap">
+            <input
+              id="pin-input"
+              type="password"
+              inputmode="numeric"
+              maxlength="8"
+              placeholder="••••"
+              autocomplete="off"
+              required
+            />
+            <button type="button" id="toggle-pin" class="icon-btn" aria-label="PIN'i göster veya gizle" title="Göster / Gizle">
+              <svg id="eye-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <label id="yt-option-row" class="switch-row" for="hide-yt-chrome">
+          <span class="switch-label">Önerileri ve yorumları gizle</span>
+          <span class="switch">
+            <input id="hide-yt-chrome" type="checkbox" checked />
+            <span class="switch-track"></span>
+          </span>
+        </label>
+
+        <div id="lock-error" class="error hidden" role="alert"></div>
+
+        <button type="submit" id="lock-btn" class="btn-primary">
+          Sekmeyi kilitle
+        </button>
+      </form>
+
+      <!-- LOCKED VIEW -->
+      <form id="unlock-view" class="body hidden" novalidate>
+        <div class="tab-preview">
+          <div class="favicon-wrap" id="locked-favicon-wrap" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="5" y="11" width="14" height="10" rx="2.5"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+          </div>
+          <div class="tab-meta">
+            <div id="locked-title" class="tab-title"></div>
+            <div id="locked-sub" class="tab-sub"></div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="unlock-pin-input">Çıkış PIN kodu</label>
+          </div>
+          <div class="input-wrap">
+            <input
+              id="unlock-pin-input"
+              type="password"
+              inputmode="numeric"
+              maxlength="8"
+              placeholder="••••"
+              autocomplete="off"
+              required
+            />
+          </div>
+        </div>
+
+        <div id="unlock-error" class="error hidden" role="alert"></div>
+
+        <button type="submit" id="unlock-btn" class="btn-primary">
+          Kilidi aç
+        </button>
+      </form>
+    </main>
+
+    <script src="policy.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
