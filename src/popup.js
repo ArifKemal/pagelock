@@ -60,9 +60,9 @@ function showUnlockedUI(activePolicy, tab) {
   lockView.classList.remove("hidden");
 
   if (!activePolicy) {
-    targetTitle.textContent = "Bu sayfa kilitlenemez";
+    targetTitle.textContent = "This page cannot be locked";
     targetTitle.className = "tab-title err";
-    targetSub.textContent = "Bir web sayfası veya YouTube videosu açın";
+    targetSub.textContent = "Open a web page or YouTube video";
     ytOptionRow.classList.add("hidden");
     lockBtn.disabled = true;
     return;
@@ -71,7 +71,7 @@ function showUnlockedUI(activePolicy, tab) {
   targetTitle.className = "tab-title";
   targetTitle.textContent = cleanTabTitle(tab && tab.title, activePolicy);
   if (activePolicy.kind === "youtube") {
-    targetSub.textContent = "YouTube · tek video kilidi";
+    targetSub.textContent = "YouTube · single-video lock";
     ytOptionRow.classList.remove("hidden");
   } else {
     targetSub.textContent = activePolicy.label;
@@ -94,7 +94,7 @@ function showLockedUI(policy) {
   if (policy) {
     lockedTitle.textContent = cleanTabTitle(policy.title, policy);
     lockedSub.textContent =
-      policy.kind === "youtube" ? "YouTube · tek video kilidi" : policy.label || policy.canonicalUrl;
+      policy.kind === "youtube" ? "YouTube · single-video lock" : policy.label || policy.canonicalUrl;
     if (policy.favIconUrl) {
       renderFavicon(lockedFaviconWrap, policy.favIconUrl);
     }
@@ -124,7 +124,7 @@ lockView.addEventListener("submit", async (e) => {
   const pin = pinInput.value.trim();
 
   if (!Policy.validatePin(pin)) {
-    setError(lockError, "4–8 haneli rakamsal PIN girin.");
+    setError(lockError, "Enter a 4–8 digit numeric PIN.");
     pinInput.focus();
     return;
   }
@@ -137,7 +137,7 @@ lockView.addEventListener("submit", async (e) => {
       hideYouTubeChrome: hideYtChrome.checked,
     });
     if (!res || !res.ok) {
-      setError(lockError, (res && res.error) || "Kilitleme başlatılamadı.");
+      setError(lockError, (res && res.error) || "Could not start lock.");
       return;
     }
     pinInput.value = "";
@@ -156,7 +156,7 @@ unlockView.addEventListener("submit", async (e) => {
   const pin = unlockPinInput.value.trim();
 
   if (!Policy.validatePin(pin)) {
-    setError(unlockError, "En az 4 haneli PIN girin.");
+    setError(unlockError, "Enter at least a 4-digit PIN.");
     unlockPinInput.focus();
     return;
   }
@@ -168,7 +168,7 @@ unlockView.addEventListener("submit", async (e) => {
       pin,
     });
     if (!res || !res.ok) {
-      setError(unlockError, (res && res.error) || "Yanlış PIN.");
+      setError(unlockError, (res && res.error) || "Incorrect PIN.");
       unlockPinInput.value = "";
       unlockPinInput.focus();
       return;

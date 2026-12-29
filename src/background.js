@@ -252,21 +252,21 @@ async function handleMessage(message, sender) {
       if (!Policy.validatePin(pin)) {
         return {
           ok: false,
-          error: "PIN 4 ile 8 hane arasında yalnızca rakamlardan oluşmalıdır.",
+          error: "PIN must be 4 to 8 digits.",
         };
       }
 
       const tabs = await api.tabs.query({ active: true, currentWindow: true });
       const tab = tabs[0];
       if (!tab || tab.id == null || !tab.url) {
-        return { ok: false, error: "Aktif sekme okunamadı." };
+        return { ok: false, error: "Could not read the active tab." };
       }
 
       const policy = Policy.parsePolicy(tab.url);
       if (!policy) {
         return {
           ok: false,
-          error: "Bu sayfa kilitlenemez. Lütfen bir web sayfası veya YouTube videosu açın.",
+          error: "This page cannot be locked. Open a web page or YouTube video first.",
         };
       }
       policy.title = tab.title || "";
@@ -301,12 +301,12 @@ async function handleMessage(message, sender) {
         return { ok: true };
       }
       if (!Policy.validatePin(pin)) {
-        return { ok: false, error: "Geçersiz PIN biçimi." };
+        return { ok: false, error: "Invalid PIN format." };
       }
 
       const candidateHash = await Policy.hashPin(pin);
       if (candidateHash !== state.pinHash) {
-        return { ok: false, error: "Yanlış PIN. Tekrar deneyin." };
+        return { ok: false, error: "Incorrect PIN. Try again." };
       }
 
       const previousTabId = state.tabId;
@@ -319,7 +319,7 @@ async function handleMessage(message, sender) {
       return { ok: true };
     }
 
-    return { ok: false, error: "Bilinmeyen istek." };
+    return { ok: false, error: "Unknown request." };
   } catch (err) {
     return { ok: false, error: String(err && err.message ? err.message : err) };
   }

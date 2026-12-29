@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "PageLock",
   "version": "1.0.3",
-  "description": "Zen Browser / Firefox için tek sayfa veya tek YouTube videosu kilidi. PIN girilmeden sekme değiştirilemez, yeni sekme açılamaz veya başka videoya geçilemez.",
+  "description": "Single-page and single-YouTube-video PIN lock for Zen Browser and Firefox. Prevents switching tabs, opening new tabs, or navigating away until unlocked.",
   "browser_specific_settings": {
     "gecko": {
       "id": "pagelock-zen@arifkemal.dev",

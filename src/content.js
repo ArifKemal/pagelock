@@ -236,7 +236,7 @@
       .btn-unlock:hover { background: #ffffff; }
     `;
 
-    const fab = el("button", { type: "button", class: "fab", title: "PageLock — Kilidi Aç" }, [
+    const fab = el("button", { type: "button", class: "fab", title: "PageLock — Unlock" }, [
       createLockSvg(),
     ]);
 
@@ -245,18 +245,18 @@
       class: "pin-input",
       inputmode: "numeric",
       maxlength: "8",
-      placeholder: "PIN girin",
+      placeholder: "Enter PIN",
       autocomplete: "off",
     });
 
     const errEl = el("div", { class: "err" });
-    const cancelBtn = el("button", { type: "button", class: "btn btn-cancel", text: "Vazgeç" });
-    const unlockBtn = el("button", { type: "submit", class: "btn btn-unlock", text: "Kilidi Aç" });
+    const cancelBtn = el("button", { type: "button", class: "btn btn-cancel", text: "Cancel" });
+    const unlockBtn = el("button", { type: "submit", class: "btn btn-unlock", text: "Unlock" });
 
     const numpad = el("div", { class: "numpad" });
-    const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "Temizle", "0", "Sil"];
+    const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "Clear", "0", "Del"];
     for (const k of keys) {
-      const isAlt = k === "Temizle" || k === "Sil";
+      const isAlt = k === "Clear" || k === "Del";
       const btn = el("button", {
         type: "button",
         class: isAlt ? "num-btn alt" : "num-btn",
@@ -265,9 +265,9 @@
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         errEl.textContent = "";
-        if (k === "Temizle") {
+        if (k === "Clear") {
           pinInput.value = "";
-        } else if (k === "Sil") {
+        } else if (k === "Del") {
           pinInput.value = pinInput.value.slice(0, -1);
         } else if (pinInput.value.length < 8) {
           pinInput.value += k;
@@ -278,8 +278,8 @@
     }
 
     const form = el("form", { class: "card" }, [
-      el("h3", { text: "PageLock Kilidini Aç" }),
-      el("p", { text: "Kilidi açmak için PIN kodunuzu girin." }),
+      el("h3", { text: "Unlock PageLock" }),
+      el("p", { text: "Enter your PIN to unlock this tab." }),
       pinInput,
       errEl,
       numpad,
@@ -309,7 +309,7 @@
     async function submitUnlock() {
       const pin = pinInput.value.trim();
       if (!Policy.validatePin(pin)) {
-        errEl.textContent = "4–8 haneli rakamsal PIN girin.";
+        errEl.textContent = "Enter a 4–8 digit numeric PIN.";
         pinInput.focus();
         return;
       }
@@ -318,7 +318,7 @@
         closeModal();
         deactivateLock();
       } else {
-        errEl.textContent = (res && res.error) || "Yanlış PIN.";
+        errEl.textContent = (res && res.error) || "Incorrect PIN.";
         pinInput.value = "";
         pinInput.focus();
       }

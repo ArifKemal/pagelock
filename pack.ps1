@@ -35,7 +35,7 @@ files = [
 with zipfile.ZipFile('dist/pagelock.xpi', 'w', zipfile.ZIP_DEFLATED) as zf:
     for fn in files:
         zf.write(src_root / fn, fn)
-print('Hazir: dist/pagelock.xpi')
+print('Ready: dist/pagelock.xpi')
 "@
 
 Invoke-Checked python @("-c", $packScript)

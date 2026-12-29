@@ -1,58 +1,58 @@
 # PageLock
 
-Zen Browser ve Firefox için tek sayfa veya tek YouTube videosu kilidi. PIN girilmeden sekme değiştirilemez, yeni sekme/pencere açılamaz, kilitli sekme kapatılamaz ve başka bir sayfaya veya videoya geçilemez.
+A lightweight single-page and single-YouTube-video PIN lock extension for **Zen Browser** and **Firefox**. Once locked, users cannot switch tabs, open new tabs or windows, close the locked tab, or navigate to another page or video until the PIN is entered.
 
-![PageLock önizleme](assets/preview.png)
+![PageLock preview](assets/preview.png)
 
-## Özellikler
+## Features
 
-- **Tek Sayfa Kilidi:** Aktif web sayfasını `origin + path` bazında kilitler.
-- **Tek YouTube Videosu Kilidi:** `youtube.com/watch`, `youtu.be`, `shorts`, `embed` ve `live` bağlantılarını video ID bazında kilitler; isteğe bağlı olarak önerilen videoları, yorumları, üst çubuğu ve otomatik oynatmayı gizler.
-- **PIN Koruması:** 4–8 haneli rakamsal PIN (SHA-256 özeti `storage.local` üzerinde saklanır).
-- **Tam Sekme & Pencere Koruması:**
-  - Başka sekmeye geçildiğinde kilitli sekmeye geri döner.
-  - Yeni sekme (`Ctrl+T`) veya yeni pencere (`Ctrl+N`) açıldığında anında kapatır.
-  - Kilitli sekme kapatılırsa veya tarayıcı yeniden başlatılırsa kilitli sayfayı otomatik olarak geri açar.
-- **Sayfa İçi Kilit Açma:** Sağ üstteki kilit simgesinden (dokunmatik/fare uyumlu numpad ile) veya araç çubuğu popup'ından PIN ile kilidi açabilirsiniz.
-- **Sıfır Veri Toplama:** Harici sunucu bağlantısı yoktur; tamamen yerel çalışır.
+- **Single-Page Lock:** Locks the active tab to a specific `origin + path`.
+- **Single-YouTube-Video Lock:** Locks `youtube.com/watch`, `youtu.be`, `shorts`, `embed`, and `live` URLs by video ID, with an optional toggle to hide recommendations, comments, top bar, and autoplay.
+- **PIN Protection:** 4–8 digit numeric PIN stored locally as a SHA-256 hash (`storage.local`).
+- **Full Tab & Window Guard:**
+  - Switches focus back whenever another tab is activated.
+  - Immediately closes newly opened tabs (`Ctrl+T`) and windows (`Ctrl+N`).
+  - Automatically reopens the locked page if the tab is closed or the browser restarts.
+- **On-Page Unlock Overlay:** Unlock from either the toolbar popup or the top-right lock button (includes a touch/mouse-friendly numpad).
+- **Zero Telemetry:** Completely offline with no external network requests.
 
-## Proje Yapısı
+## Project Structure
 
 ```text
 pagelock/
-├── src/            # Eklenti kaynak kodları (manifest.json, JS, CSS, HTML, ikonlar)
-├── tests/          # Birim testleri (policy.test.js)
-├── assets/         # README önizleme görselleri
-└── pack.ps1        # Test + sözdizimi denetimi + .xpi paketleme betiği
+├── src/            # Extension source files (manifest.json, JS, CSS, HTML, icons)
+├── tests/          # Unit tests (policy.test.js)
+├── assets/         # README preview images
+└── pack.ps1        # Syntax check, unit test, and .xpi packaging script
 ```
 
-## Kurulum
+## Installation
 
-### Geçici Yükleme (Geliştirme / Test)
-1. Zen Browser veya Firefox'ta `about:debugging#/runtime/this-firefox` adresini açın.
-2. **Geçici Eklenti Yükle... (Load Temporary Add-on...)** butonuna tıklayın.
-3. Proje klasöründeki `src/manifest.json` dosyasını seçin.
+### Load Temporarily (Development / Testing)
+1. Open `about:debugging#/runtime/this-firefox` in Zen Browser or Firefox.
+2. Click **Load Temporary Add-on...**.
+3. Select `src/manifest.json` from this repository.
 
-### Paketleme (`.xpi`)
-Windows PowerShell üzerinden sözdizimi denetimi, testler ve paketlemeyi tek adımda çalıştırabilirsiniz:
+### Package as `.xpi`
+Run the PowerShell packaging script to run syntax checks, unit tests, and build `dist/pagelock.xpi`:
 
 ```powershell
 .\pack.ps1
 ```
 
-Çıktı `dist/pagelock.xpi` konumunda oluşturulur. (Kalıcı kurulum için imzalı `.xpi` gerekir; Firefox Developer Edition / Nightly veya `xpinstall.signatures.required = false` destekleyen sürümlerde doğrudan yüklenebilir.)
+*(Permanent installation in release Firefox requires a signed `.xpi`; unsigned `.xpi` builds can be installed in Firefox Developer Edition / Nightly or builds with `xpinstall.signatures.required = false`.)*
 
-## Testler
+## Tests
 
 ```bash
 node --test tests/policy.test.js
 ```
 
-## Gereksinimler
+## Requirements
 
 - Zen Browser / Firefox 140.0+ (Manifest V3)
-- Test ve paketleme için Node.js 18+ ve Python 3
+- Node.js 18+ and Python 3 (for tests and packaging)
 
-## Lisans
+## License
 
 [MIT](LICENSE)
